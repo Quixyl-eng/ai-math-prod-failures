@@ -1,0 +1,396 @@
+{
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu",
+    "cpu_count": 8,
+    "elapsed_s": 2.76
+  },
+  "exp1_fp16_bf16": {
+    "fp16_max_finite": 65504.0,
+    "bf16_eps": 0.0078125,
+    "fp16_eps": 0.0009765625,
+    "fp32_eps": 1.1920928955078125e-07,
+    "dot_1024_x_8_5": {
+      "fp32": 73984.0,
+      "fp16": "inf",
+      "fp16_div_self": "nan",
+      "bf16": 73728.0
+    },
+    "mantissa_absorption": [
+      {
+        "delta": 0.01,
+        "n_steps": 100000,
+        "true_sum": 1000.0,
+        "delta_in_bf16": 0.01001,
+        "bf16_naive_final": 4.0,
+        "bf16_stall_step": 351,
+        "bf16_rel_error_pct": 99.6,
+        "fp16_naive_final": 32.0,
+        "fp16_stall_step": 2799,
+        "fp16_rel_error_pct": 96.8,
+        "bf16_kahan_final": 964.0,
+        "bf16_kahan_rel_error_pct": 3.6,
+        "fp32_master_of_bf16_final": 1000.9766,
+        "fp32_master_rel_error_pct": 0.1,
+        "fp32_pure_final": 1000.0
+      },
+      {
+        "delta": 0.001,
+        "n_steps": 100000,
+        "true_sum": 100.0,
+        "delta_in_bf16": 0.000999,
+        "bf16_naive_final": 0.5,
+        "bf16_stall_step": 384,
+        "bf16_rel_error_pct": 99.5,
+        "fp16_naive_final": 4.0,
+        "fp16_stall_step": 3071,
+        "fp16_rel_error_pct": 96.0,
+        "bf16_kahan_final": 98.0,
+        "bf16_kahan_rel_error_pct": 2.0,
+        "fp32_master_of_bf16_final": 99.9451,
+        "fp32_master_rel_error_pct": 0.05,
+        "fp32_pure_final": 100.0
+      }
+    ]
+  },
+  "exp2_softmax": {
+    "fp16_exp_overflow_threshold": 11.09,
+    "fp32_exp_overflow_threshold": 88.723,
+    "fp16_logits_12_11_10": {
+      "naive_has_nan": true,
+      "naive_vals": [
+        "nan",
+        "0.0",
+        "0.0"
+      ],
+      "stable_vals": [
+        0.66553,
+        0.24475,
+        0.09009
+      ],
+      "fp64_ref": [
+        0.66524,
+        0.24473,
+        0.09003
+      ]
+    },
+    "fp32_logits_90_89_88": {
+      "naive_has_nan": true,
+      "naive_vals": [
+        "nan",
+        "nan",
+        "0.0"
+      ],
+      "stable_vals": [
+        0.66524,
+        0.24473,
+        0.09003
+      ],
+      "fp64_ref": [
+        0.66524,
+        0.24473,
+        0.09003
+      ]
+    },
+    "cross_entropy_underflow_logits_0_110": {
+      "stable_softmax_p0": 0.0,
+      "naive_neg_log_softmax": "inf",
+      "log_softmax_nll": 110.0
+    }
+  },
+  "exp3_kv_cache": {
+    "model_geometry": {
+      "n_layers": 32,
+      "d_head": 128,
+      "dtype": "bfloat16",
+      "weights_8b_bf16_gib": 14.9
+    },
+    "theoretical_grid": [
+      {
+        "seq_len": 512,
+        "batch": 1,
+        "mha_32h_gib": 0.25,
+        "gqa_8h_gib": 0.062,
+        "mqa_1h_gib": 0.008
+      },
+      {
+        "seq_len": 512,
+        "batch": 4,
+        "mha_32h_gib": 1.0,
+        "gqa_8h_gib": 0.25,
+        "mqa_1h_gib": 0.031
+      },
+      {
+        "seq_len": 512,
+        "batch": 8,
+        "mha_32h_gib": 2.0,
+        "gqa_8h_gib": 0.5,
+        "mqa_1h_gib": 0.062
+      },
+      {
+        "seq_len": 512,
+        "batch": 16,
+        "mha_32h_gib": 4.0,
+        "gqa_8h_gib": 1.0,
+        "mqa_1h_gib": 0.125
+      },
+      {
+        "seq_len": 2048,
+        "batch": 1,
+        "mha_32h_gib": 1.0,
+        "gqa_8h_gib": 0.25,
+        "mqa_1h_gib": 0.031
+      },
+      {
+        "seq_len": 2048,
+        "batch": 4,
+        "mha_32h_gib": 4.0,
+        "gqa_8h_gib": 1.0,
+        "mqa_1h_gib": 0.125
+      },
+      {
+        "seq_len": 2048,
+        "batch": 8,
+        "mha_32h_gib": 8.0,
+        "gqa_8h_gib": 2.0,
+        "mqa_1h_gib": 0.25
+      },
+      {
+        "seq_len": 2048,
+        "batch": 16,
+        "mha_32h_gib": 16.0,
+        "gqa_8h_gib": 4.0,
+        "mqa_1h_gib": 0.5
+      },
+      {
+        "seq_len": 8192,
+        "batch": 1,
+        "mha_32h_gib": 4.0,
+        "gqa_8h_gib": 1.0,
+        "mqa_1h_gib": 0.125
+      },
+      {
+        "seq_len": 8192,
+        "batch": 4,
+        "mha_32h_gib": 16.0,
+        "gqa_8h_gib": 4.0,
+        "mqa_1h_gib": 0.5
+      },
+      {
+        "seq_len": 8192,
+        "batch": 8,
+        "mha_32h_gib": 32.0,
+        "gqa_8h_gib": 8.0,
+        "mqa_1h_gib": 1.0
+      },
+      {
+        "seq_len": 8192,
+        "batch": 16,
+        "mha_32h_gib": 64.0,
+        "gqa_8h_gib": 16.0,
+        "mqa_1h_gib": 2.0
+      },
+      {
+        "seq_len": 32768,
+        "batch": 1,
+        "mha_32h_gib": 16.0,
+        "gqa_8h_gib": 4.0,
+        "mqa_1h_gib": 0.5
+      },
+      {
+        "seq_len": 32768,
+        "batch": 4,
+        "mha_32h_gib": 64.0,
+        "gqa_8h_gib": 16.0,
+        "mqa_1h_gib": 2.0
+      },
+      {
+        "seq_len": 32768,
+        "batch": 8,
+        "mha_32h_gib": 128.0,
+        "gqa_8h_gib": 32.0,
+        "mqa_1h_gib": 4.0
+      },
+      {
+        "seq_len": 32768,
+        "batch": 16,
+        "mha_32h_gib": 256.0,
+        "gqa_8h_gib": 64.0,
+        "mqa_1h_gib": 8.0
+      }
+    ],
+    "real_pytorch_allocations": [
+      {
+        "arch": "MHA (32 KV heads)",
+        "n_kv_heads": 32,
+        "seq_len": 2048,
+        "batch": 1,
+        "theoretical_mib": 1024.0,
+        "measured_rss_delta_mib": 1024.4,
+        "alloc_touch_ms": 165.8
+      },
+      {
+        "arch": "MHA (32 KV heads)",
+        "n_kv_heads": 32,
+        "seq_len": 4096,
+        "batch": 1,
+        "theoretical_mib": 2048.0,
+        "measured_rss_delta_mib": 2048.0,
+        "alloc_touch_ms": 379.2
+      },
+      {
+        "arch": "GQA-4x (8 KV heads, Llama-3-8B)",
+        "n_kv_heads": 8,
+        "seq_len": 8192,
+        "batch": 1,
+        "theoretical_mib": 1024.0,
+        "measured_rss_delta_mib": 1024.0,
+        "alloc_touch_ms": 111.7
+      },
+      {
+        "arch": "GQA-4x (8 KV heads, Llama-3-8B)",
+        "n_kv_heads": 8,
+        "seq_len": 8192,
+        "batch": 2,
+        "theoretical_mib": 2048.0,
+        "measured_rss_delta_mib": 2048.0,
+        "alloc_touch_ms": 190.1
+      },
+      {
+        "arch": "MQA (1 KV head)",
+        "n_kv_heads": 1,
+        "seq_len": 32768,
+        "batch": 2,
+        "theoretical_mib": 1024.0,
+        "measured_rss_delta_mib": 1024.0,
+        "alloc_touch_ms": 94.4
+      }
+    ]
+  },
+  "exp4_attention_scaling": {
+    "seq_len": 64,
+    "uniform_entropy_bits": 6.0,
+    "rows": [
+      {
+        "d_k": 16,
+        "unscaled": {
+          "score_var": 15.91,
+          "mean_max_weight": 0.5944,
+          "entropy_bits": 1.916,
+          "median_grad_scores_norm": 0.003128648968413472,
+          "median_grad_q_norm": 0.012097698636353016,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "scaled": {
+          "score_var": 0.99,
+          "mean_max_weight": 0.115,
+          "entropy_bits": 5.29,
+          "median_grad_scores_norm": 0.0012989039532840252,
+          "median_grad_q_norm": 0.0012866108445450664,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 0.4
+      },
+      {
+        "d_k": 64,
+        "unscaled": {
+          "score_var": 64.94,
+          "mean_max_weight": 0.7814,
+          "entropy_bits": 0.878,
+          "median_grad_scores_norm": 0.0019895376171916723,
+          "median_grad_q_norm": 0.016996361315250397,
+          "dead_softmax_rows_pct": 4.7
+        },
+        "scaled": {
+          "score_var": 1.01,
+          "mean_max_weight": 0.1039,
+          "entropy_bits": 5.309,
+          "median_grad_scores_norm": 0.000714035879354924,
+          "median_grad_q_norm": 0.0007101731607690454,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 0.4
+      },
+      {
+        "d_k": 128,
+        "unscaled": {
+          "score_var": 132.15,
+          "mean_max_weight": 0.8313,
+          "entropy_bits": 0.653,
+          "median_grad_scores_norm": 0.0015235628234222531,
+          "median_grad_q_norm": 0.01690288446843624,
+          "dead_softmax_rows_pct": 20.3
+        },
+        "scaled": {
+          "score_var": 1.03,
+          "mean_max_weight": 0.1109,
+          "entropy_bits": 5.295,
+          "median_grad_scores_norm": 0.0005329892155714333,
+          "median_grad_q_norm": 0.0005324443336576223,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 0.3
+      },
+      {
+        "d_k": 256,
+        "unscaled": {
+          "score_var": 267.52,
+          "mean_max_weight": 0.8975,
+          "entropy_bits": 0.376,
+          "median_grad_scores_norm": 0.00034085812512785196,
+          "median_grad_q_norm": 0.005571675952523947,
+          "dead_softmax_rows_pct": 25.0
+        },
+        "scaled": {
+          "score_var": 1.05,
+          "mean_max_weight": 0.106,
+          "entropy_bits": 5.301,
+          "median_grad_scores_norm": 0.00041449652053415775,
+          "median_grad_q_norm": 0.0004175345820840448,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 1.2
+      },
+      {
+        "d_k": 512,
+        "unscaled": {
+          "score_var": 509.71,
+          "mean_max_weight": 0.9532,
+          "entropy_bits": 0.18,
+          "median_grad_scores_norm": 4.644031650968827e-05,
+          "median_grad_q_norm": 0.0010311948135495186,
+          "dead_softmax_rows_pct": 42.2
+        },
+        "scaled": {
+          "score_var": 1.0,
+          "mean_max_weight": 0.1033,
+          "entropy_bits": 5.334,
+          "median_grad_scores_norm": 0.00032311896211467683,
+          "median_grad_q_norm": 0.00031967085669748485,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 7.0
+      },
+      {
+        "d_k": 1024,
+        "unscaled": {
+          "score_var": 1023.73,
+          "mean_max_weight": 0.9658,
+          "entropy_bits": 0.128,
+          "median_grad_scores_norm": 4.968265784555115e-06,
+          "median_grad_q_norm": 0.00016251113265752792,
+          "dead_softmax_rows_pct": 56.2
+        },
+        "scaled": {
+          "score_var": 1.0,
+          "mean_max_weight": 0.1019,
+          "entropy_bits": 5.34,
+          "median_grad_scores_norm": 0.00026942891418002546,
+          "median_grad_q_norm": 0.00027486321050673723,
+          "dead_softmax_rows_pct": 0.0
+        },
+        "median_grad_scores_ratio": 54.2
+      }
+    ]
+  }
+}
